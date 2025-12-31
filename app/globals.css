@@ -20,7 +20,281 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: #000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  margin: 0;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 275px 1fr 350px;
+  gap: 0;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.sidebar {
+  border-right: 1px solid #efefef;
+  padding: 15px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 30px 0;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar nav a {
+  text-decoration: none;
+  color: #000;
+  font-size: 15px;
+  padding: 12px 15px;
+  border-radius: 25px;
+  display: block;
+  transition: background 0.2s;
+}
+
+.sidebar nav a:hover {
+  background: #f0f0f0;
+}
+
+.tweet-btn {
+  width: 90%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #1da1f2;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tweet-btn:hover {
+  background: #1a91da;
+}
+
+.main {
+  border-left: 1px solid #efefef;
+  border-right: 1px solid #efefef;
+  flex: 1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #efefef;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(12px);
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.compose {
+  display: flex;
+  gap: 15px;
+  padding: 15px 20px;
+  border-bottom: 1px solid #efefef;
+}
+
+.compose-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ccc;
+  flex-shrink: 0;
+}
+
+.compose textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 20px;
+  font-family: inherit;
+  resize: none;
+}
+
+.feed {
+  display: flex;
+  flex-direction: column;
+}
+
+.post {
+  padding: 15px 20px;
+  border-bottom: 1px solid #efefef;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.post:hover {
+  background: #f7f7f7;
+}
+
+.post-header {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.post-header strong {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.gray {
+  color: #666;
+  font-size: 14px;
+}
+
+.post p {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #000;
+}
+
+.post-actions {
+  display: flex;
+  justify-content: space-around;
+  color: #666;
+  font-size: 13px;
+}
+
+.post-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 0;
+  font-size: 16px;
+  transition: opacity 0.2s;
+}
+
+.post-actions button:hover {
+  opacity: 0.6;
+}
+
+.right {
+  padding: 15px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.search-box {
+  background: #f0f0f0;
+  border-radius: 25px;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  background: none;
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 15px;
+}
+
+.trends-section {
+  background: #f7f7f7;
+  border-radius: 12px;
+  padding: 0;
+  margin-bottom: 15px;
+}
+
+.trends-section h4 {
+  padding: 12px 15px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  border-bottom: 1px solid #efefef;
+}
+
+.trend {
+  padding: 12px 15px;
+  border-bottom: 1px solid #efefef;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.trend:last-child {
+  border-bottom: none;
+}
+
+.trend:hover {
+  background: #eee;
+}
+
+.trend-title {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.trend-subtitle {
+  color: #666;
+  font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+  .container {
+    grid-template-columns: 60px 1fr;
+  }
+  .sidebar {
+    padding: 10px;
+  }
+  .sidebar nav a span {
+    display: none;
+  }
+  .right {
+    display: none;
+  }
+  .sidebar nav a {
+    justify-content: center;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: fixed;
+    bottom: 0;
+    top: auto;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-top: 1px solid #efefef;
+    padding: 10px;
+  }
+  .sidebar nav {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  .tweet-btn {
+    display: none;
+  }
 }
